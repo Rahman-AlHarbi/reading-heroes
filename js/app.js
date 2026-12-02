@@ -1295,6 +1295,14 @@ function renderProfile() {
     </div>
 
     <div class="profile-section">
+      <h3>المظهر</h3>
+      <div class="theme-switch" role="radiogroup" aria-label="المظهر">
+        <button type="button" class="ts-opt" data-theme-set="light" role="radio">${ICONS.sparkle} فاتح</button>
+        <button type="button" class="ts-opt" data-theme-set="dark" role="radio">${ICONS.star} داكن</button>
+      </div>
+    </div>
+
+    <div class="profile-section">
       <h3>إعدادات الصوت</h3>
       <div class="settings-row">
         <label class="toggle-label">
@@ -1370,6 +1378,21 @@ function renderProfile() {
   `;
 
   // Settings handlers
+  const syncThemeBtns = () => {
+    const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    document.querySelectorAll('[data-theme-set]').forEach(btn => {
+      const on = btn.dataset.themeSet === cur;
+      btn.classList.toggle('on', on); btn.setAttribute('aria-checked', on);
+    });
+  };
+  document.querySelectorAll('[data-theme-set]').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.dataset.themeSet;
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('rh_theme', t); } catch (e) {}
+    const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = t === 'dark' ? '#1b1a18' : '#f6f3ed';
+    syncThemeBtns();
+  }));
+  syncThemeBtns();
   document.getElementById('chk-sound')?.addEventListener('change', (e) => {
     const s = storage.getSettings();
     s.soundEnabled = e.target.checked;
