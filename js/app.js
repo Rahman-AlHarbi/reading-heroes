@@ -457,6 +457,43 @@ function renderDashboard() {
       <span class="lb-dash-arrow">&larr;</span>
     </div>`;
 
+  // Resume card (last text opened but not finished)
+  const rsEl = document.getElementById('dash-resume');
+  if (rsEl) {
+    let lo = null;
+    try { lo = JSON.parse(localStorage.getItem('rh_last_open') || 'null'); } catch (e) {}
+    const lt = lo && TEXTS.find(t => t.id === lo.id);
+    if (lt && lo.mode !== 'daily') {
+      const pct = Math.round(((lo.q || 0) / (lo.total || lt.questions.length)) * 100);
+      const href = '#play/' + (lo.mode || 'practice') + '/' + lt.id;
+      rsEl.innerHTML = `
+        <a class="resume-card" href="${href}">
+          <span class="rc-ic">${ICONS.book}</span>
+          <span class="rc-body"><small>نص لم تكمله</small><b>${lt.title}</b>
+            <span class="rc-bar"><i style="width:${pct}%"></i></span>
+            <small>وصلت للسؤال ${(lo.q || 0) + 1} من ${lo.total || lt.questions.length}</small></span>
+          <span class="rc-go">ارجع له</span>
+        </a>`;
+    } else rsEl.innerHTML = '';
+  }
+
+  // Top 3 glimpse
+  const t3 = document.getElementById('dash-top3');
+  if (t3) {
+    fetchLeaderboard(3).then(list => {
+      if (!list || !list.length) { t3.innerHTML = ''; return; }
+      const medals = ['first', 'second', 'third'];
+      t3.innerHTML = `
+        <div class="top3-card">
+          <div class="t3-head"><h4>${ICONS.trophy} أبطال القراءة الآن</h4><a href="#leaderboard">عرض الكل</a></div>
+          ${list.map((st, i) => {
+            const me = st.name === profile.name && st.className === profile.className;
+            return `<div class="t3-row ${me ? 'me' : ''}"><span class="t3-rank ${medals[i]}">${i + 1}</span><span class="t3-av">${(st.name || '؟').charAt(0)}</span><span class="t3-name">${st.name || ''}${me ? ' <em>(أنت)</em>' : ''}</span><span class="t3-xp">${st.xp || 0} نقطة</span></div>`;
+          }).join('')}
+        </div>`;
+    }).catch(() => { t3.innerHTML = ''; });
+  }
+
   // Progress stats
   const dpEl = document.getElementById('dash-progress');
   if (dpEl) {
@@ -682,6 +719,7 @@ function startGame(mode, textId) {
     memoryPhase: null // 'reading' | 'questions'
   };
 
+  try { localStorage.setItem('rh_last_open', JSON.stringify({ id: text.id, mode, q: 0, total: currentGame.questions.length })); } catch (e) {}
   showPage('play');
 
   if (mode === 'memory') {
@@ -954,6 +992,7 @@ function renderPlayScreen() {
   // Progress
   document.getElementById('play-progress-fill').style.width = ((g.currentQ) / total * 100) + '%';
   document.getElementById('play-progress-text').textContent = (g.currentQ + 1) + '/' + total;
+  try { const lo = JSON.parse(localStorage.getItem('rh_last_open') || 'null'); if (lo && lo.id === g.text.id) { lo.q = g.currentQ; localStorage.setItem('rh_last_open', JSON.stringify(lo)); } } catch (e) {}
 
   // Skill tag
   const skillTag = document.getElementById('play-skill-tag');
@@ -1070,6 +1109,7 @@ function nextQuestion() {
 }
 
 function finishGame() {
+  try { localStorage.removeItem('rh_last_open'); } catch (e) {}
   if (currentGame.timer) { clearInterval(currentGame.timer); currentGame.timer = null; }
   if (currentGame.questionTimer) { clearInterval(currentGame.questionTimer); currentGame.questionTimer = null; }
   if (currentGame._pendingTimeout) { clearTimeout(currentGame._pendingTimeout); currentGame._pendingTimeout = null; }
