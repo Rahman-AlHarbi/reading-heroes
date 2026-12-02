@@ -3584,3 +3584,11 @@ html:not([data-theme=dark]) .text-card.diff-easy,html:not([data-theme=dark]) .te
 .ac-text span{font-size:.72rem;color:var(--rh-gold)}
 .ac-text b{font:700 1rem 'Thmanyah',sans-serif;color:var(--rh-ink)}
 .ac-text small{font-size:.72rem;color:var(--rh-mute);line-height:1.5}
+/* smooth tip crossfade (home + dashboard) */
+.tip-anim,#dash-tip-text{transition:opacity .35s ease,transform .35s ease;will-change:opacity,transform}
+.tip-anim.tip-out{opacity:0;transform:translateY(4px)}
+.tip-anim{min-height:3.2em;display:block}
+/* trim the empty space above the floating nav */
+#main-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+.dash-dark{padding-bottom:0!important}
+.hero-section{min-height:auto!important;padding-bottom:24px!important}

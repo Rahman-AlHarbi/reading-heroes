@@ -348,17 +348,18 @@ function renderHome() {
   const tipEl = document.getElementById('daily-tip-text');
   if (tipEl && CONFIG.tips && CONFIG.tips.length > 0) {
     let tipIdx = 0;
-    tipEl.style.transition = 'opacity 0.4s ease';
     tipEl.textContent = CONFIG.tips[0];
+    tipEl.classList.add('tip-anim');
     if (window._heroTipInterval) clearInterval(window._heroTipInterval);
     window._heroTipInterval = setInterval(() => {
-      tipEl.style.opacity = '0';
+      if (!document.body.contains(tipEl)) { clearInterval(window._heroTipInterval); return; }
+      tipEl.classList.add('tip-out');
       setTimeout(() => {
         tipIdx = (tipIdx + 1) % CONFIG.tips.length;
         tipEl.textContent = CONFIG.tips[tipIdx];
-        tipEl.style.opacity = '1';
-      }, 400);
-    }, 5000);
+        requestAnimationFrame(() => tipEl.classList.remove('tip-out'));
+      }, 350);
+    }, 6000);
   }
 }
 
