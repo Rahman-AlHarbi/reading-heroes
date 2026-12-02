@@ -3573,3 +3573,14 @@ html:not([data-theme=dark]) .text-card.diff-easy,html:not([data-theme=dark]) .te
 .afc-by span{font-size:.75rem;color:#cdb88e}
 .afc-by b{font:700 1.1rem 'Thmanyah',sans-serif;color:#fff}
 .afc-meta{margin:0;font-size:.78rem;color:rgba(255,255,255,.65)}
+/* splash: personal gold mark */
+#splash-screen{background:radial-gradient(70% 50% at 50% 30%,rgba(201,173,120,.22),transparent 70%),var(--rh-bg)!important}
+.splash-logo{height:120px;max-height:120px;width:auto}
+.splash-dots span{background:#a88f62}
+/* compact credit in About */
+.about-credit{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:4px 0 16px;border-radius:18px;background:var(--rh-surface);border:1px solid var(--rh-line);box-shadow:var(--rh-shadow)}
+.ac-mark{height:52px;width:auto;flex:none}
+.ac-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ac-text span{font-size:.72rem;color:var(--rh-gold)}
+.ac-text b{font:700 1rem 'Thmanyah',sans-serif;color:var(--rh-ink)}
+.ac-text small{font-size:.72rem;color:var(--rh-mute);line-height:1.5}

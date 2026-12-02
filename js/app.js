@@ -1764,14 +1764,13 @@ function renderAbout() {
         <div class="about-skills-grid">${skillsGrid}</div>
       </div>
 
-      <div class="about-footer-card">
-        <div class="about-hero-bg" aria-hidden="true"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
-        <img src="assets/logo-school.png" alt="شعار المدرسة" class="afc-logo">
-        <div class="afc-credit">
-          <img src="assets/logo-teacher.png" alt="شعار المعلم" class="afc-sign">
-          <p class="afc-by"><span>فكرة وتطوير</span><b>أ. عبدالرحمن البشري</b></p>
-          <p class="afc-meta">ابتدائية الإمام عاصم لتحفيظ القرآن الكريم – شقراء</p>
-          <p class="afc-meta">1448هـ / 2026م</p>
+      <div class="about-credit">
+        <img src="assets/logo-mark-gold.png" alt="" class="ac-mark">
+        <div class="ac-text">
+          <span>فكرة وتطوير</span>
+          <b>أ. عبدالرحمن البشري</b>
+          <small>ابتدائية الإمام عاصم لتحفيظ القرآن الكريم – شقراء</small>
+          <small>1448هـ / 2026م</small>
         </div>
       </div>
 
