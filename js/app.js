@@ -431,16 +431,16 @@ function renderDashboard() {
     const dtEl = document.getElementById('dash-tip-text');
     if (dtEl) {
       let dtIdx = 0;
-      dtEl.style.transition = 'opacity 0.4s ease';
       if (window._dashTipInterval) clearInterval(window._dashTipInterval);
       window._dashTipInterval = setInterval(() => {
-        dtEl.style.opacity = '0';
+        if (!document.body.contains(dtEl)) { clearInterval(window._dashTipInterval); return; }
+        dtEl.classList.add('tip-out');
         setTimeout(() => {
           dtIdx = (dtIdx + 1) % CONFIG.tips.length;
           dtEl.textContent = CONFIG.tips[dtIdx];
-          dtEl.style.opacity = '1';
-        }, 400);
-      }, 5000);
+          requestAnimationFrame(() => dtEl.classList.remove('tip-out'));
+        }, 350);
+      }, 6000);
     }
   }
 
@@ -481,7 +481,16 @@ function renderDashboard() {
   const t3 = document.getElementById('dash-top3');
   if (t3) {
     fetchLeaderboard(3).then(list => {
-      if (!list || !list.length) { t3.innerHTML = ''; return; }
+      if (!list) {
+        // same fallback as the leaderboard page
+        const prog = storage.getProgress();
+        let local = storage.getStudents() || [];
+        const idx = local.findIndex(x => x.name === profile.name && x.className === profile.className);
+        const fresh = { name: profile.name, className: profile.className, xp: prog.xp };
+        if (idx >= 0) local[idx] = { ...local[idx], ...fresh }; else local = [...local, fresh];
+        list = [...local].sort((x, y) => (y.xp || 0) - (x.xp || 0)).slice(0, 3);
+      }
+      if (!list.length) { t3.innerHTML = ''; return; }
       const medals = ['first', 'second', 'third'];
       t3.innerHTML = `
         <div class="top3-card">

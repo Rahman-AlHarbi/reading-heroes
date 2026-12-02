@@ -3533,3 +3533,6 @@ select:focus,input:focus{outline:none;border-color:var(--rh-gold);box-shadow:0 0
 .t3-name{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t3-name em{font-style:normal;color:var(--rh-gold);font-size:.8em}
 .t3-xp{font-size:.8rem;color:var(--rh-mute);font-variant-numeric:tabular-nums}
+.mt-memory .mt-ic{background:rgba(201,173,120,.14);color:var(--rh-gold-l)}
+#dash-tip-text{min-height:3.2em;transition:opacity .35s ease,transform .35s ease;will-change:opacity,transform}
+#dash-tip-text.tip-out{opacity:0;transform:translateY(4px)}
