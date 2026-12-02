@@ -384,19 +384,45 @@ function renderDashboard() {
   else motivationMsg = 'كل نص تقرأه يقربك من القمة!';
 
   const dw = document.getElementById('dash-welcome');
+  const xpPer = CONFIG.xp_per_level || 200;
+  const lvl = progress.level || 1;
+  const xpIn = Math.max(0, (progress.xp || 0) - (lvl - 1) * xpPer);
+  const lvlPct = Math.min(100, Math.round((xpIn / xpPer) * 100));
+  const ringC = 2 * Math.PI * 26;
   if (dw) dw.innerHTML = `
     <div class="dash-welcome-inner">
+      <div class="lvl-ring" title="المستوى ${lvl}">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="lr-bg"/><circle cx="32" cy="32" r="26" class="lr-fg" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${(ringC * (1 - lvlPct / 100)).toFixed(1)}"/></svg>
+        <span class="lr-num">${lvl}</span>
+      </div>
       <div class="dw-hello">
         <h2>مرحبًا ${profile.name}</h2>
-      </div>
-      <div class="dw-motivation">
-        <div class="dw-streak ${streakCount > 0 ? 'active' : ''}">
-          ${ICONS.fire}
-          <span>${streakCount > 0 ? streakCount + ' يوم متتالي' : 'ابدأ سلسلتك!'}</span>
-        </div>
+        <p class="dw-lvl">المستوى ${lvl} · باقي ${xpPer - xpIn} نقطة للمستوى ${lvl + 1}</p>
         <div class="dw-msg">${motivationMsg}</div>
       </div>
     </div>`;
+
+  // Daily mission card
+  const today = engine.getRiyadhDate();
+  const dTitle = document.getElementById('daily-title');
+  const dSub = document.getElementById('daily-sub');
+  const dHero = document.querySelector('.daily-hero');
+  const todayText = (daily.lastDate === today && daily.todayTextId) ? TEXTS.find(t => t.id === daily.todayTextId) : null;
+  if (dHero) dHero.classList.toggle('done', !!(daily.lastDate === today && daily.todayDone));
+  if (dTitle) dTitle.textContent = todayText ? todayText.title : 'التحدي اليومي';
+  if (dSub) dSub.textContent = (daily.lastDate === today && daily.todayDone) ? 'أنجزت تحدي اليوم، أحسنت! ارجع بكرة لنص جديد' : 'نص جديد كل يوم، أجب عن أسئلته وحافظ على سلسلتك';
+  const cd = document.getElementById('daily-countdown');
+  if (cd) {
+    const tick = () => {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' }));
+      const end = new Date(now); end.setHours(24, 0, 0, 0);
+      const ms = end - now, h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+      cd.textContent = `يتجدد بعد ${h} س ${m} د`;
+    };
+    tick();
+    if (window._dailyCd) clearInterval(window._dailyCd);
+    window._dailyCd = setInterval(tick, 30000);
+  }
 
   // Daily tip — rotating
   const tipDash = document.getElementById('dash-tip');
@@ -435,10 +461,10 @@ function renderDashboard() {
   const dpEl = document.getElementById('dash-progress');
   if (dpEl) {
     dpEl.innerHTML = `
-      <div class="ds-card"><div class="ds-icon ds-icon-primary">${ICONS.book}</div><div class="ds-card-text"><span class="ds-val">${progress.textsCompleted}</span><span class="ds-lbl">نص مُكتمل</span></div></div>
-      <div class="ds-card"><div class="ds-icon ds-icon-score">${ICONS.chart}</div><div class="ds-card-text"><span class="ds-val">${avgPct}%</span><span class="ds-lbl">المعدل العام</span></div></div>
-      <div class="ds-card"><div class="ds-icon ds-icon-success">${ICONS.checkCircle}</div><div class="ds-card-text"><span class="ds-val">${progress.totalCorrect}</span><span class="ds-lbl">إجابة صحيحة</span></div></div>
-      <div class="ds-card"><div class="ds-icon ds-icon-gold">${ICONS.fire}</div><div class="ds-card-text"><span class="ds-val">${daily.streak}</span><span class="ds-lbl">سلسلة أيام</span></div></div>
+      <div class="ds-item"><span class="ds-ic">${ICONS.book}</span><b>${progress.textsCompleted}</b><small>نص مكتمل</small></div>
+      <div class="ds-item"><span class="ds-ic">${ICONS.chart}</span><b>${avgPct}%</b><small>المعدل</small></div>
+      <div class="ds-item"><span class="ds-ic">${ICONS.checkCircle}</span><b>${progress.totalCorrect}</b><small>إجابة صحيحة</small></div>
+      <div class="ds-item"><span class="ds-ic">${ICONS.fire}</span><b>${daily.streak}</b><small>يوم متتالي</small></div>
     `;
   }
 
