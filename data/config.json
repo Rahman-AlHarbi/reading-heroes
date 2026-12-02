@@ -6,18 +6,18 @@
     "secondary": "نقرأ لنفهم… نفهم لنتميز"
   },
   "theme_colors": {
-    "primary": "#6366F1",
-    "primary_light": "#818CF8",
-    "primary_dark": "#4F46E5",
-    "primary_50": "#EEF2FF",
-    "primary_100": "#E0E7FF",
-    "navy": "#1E1B4B",
-    "sky": "#818CF8",
-    "light_blue": "#EEF2FF",
-    "gold": "#F59E0B",
+    "primary": "#b79e6e",
+    "primary_light": "#cdb88e",
+    "primary_dark": "#977f53",
+    "primary_50": "#f5efe3",
+    "primary_100": "#ebe2cf",
+    "navy": "#2a2927",
+    "sky": "#cdb88e",
+    "light_blue": "#f5efe3",
+    "gold": "#c9a45c",
     "success": "#22C55E",
     "danger": "#EF4444",
-    "accent": "#14B8A6"
+    "accent": "#b5b5b5"
   },
   "logos": {
     "teacher": "assets/logo-teacher.png",

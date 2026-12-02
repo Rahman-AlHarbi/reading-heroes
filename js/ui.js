@@ -69,7 +69,7 @@ export function playTimeUpSound() {
 export function showConfetti() {
   const container = document.getElementById('confetti-container');
   if (!container) return;
-  const colors = ['#6366F1', '#F59E0B', '#14B8A6', '#22C55E', '#EF4444', '#818CF8', '#EC4899'];
+  const colors = ['#b79e6e', '#c9a45c', '#b5b5b5', '#22C55E', '#EF4444', '#cdb88e', '#a88f62'];
   for (let i = 0; i < 60; i++) {
     const p = document.createElement('div');
     p.className = 'confetti-piece';
@@ -99,13 +99,13 @@ export function showToast(message, type) {
 /* ===== Color Helpers ===== */
 export function getMasteryColor(val) {
   if (val >= 80) return '#22C55E';
-  if (val >= 50) return '#F59E0B';
+  if (val >= 50) return '#c9a45c';
   return '#EF4444';
 }
 
 export function getScoreColor(pct) {
   if (pct >= 80) return '#22C55E';
-  if (pct >= 60) return '#F59E0B';
+  if (pct >= 60) return '#c9a45c';
   return '#EF4444';
 }
 

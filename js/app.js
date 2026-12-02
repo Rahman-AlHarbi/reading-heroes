@@ -198,7 +198,7 @@ async function loadData() {
         <div style="font-size:3rem;margin-bottom:16px;color:#EF4444">${ICONS.warning}</div>
         <h2 style="color:#EF4444;margin-bottom:12px">خطأ في تحميل البيانات</h2>
         <p style="color:#6B7280;max-width:400px;margin:0 auto">${e.message || 'تأكد من وجود ملفات البيانات في المجلد الصحيح (data/).'}</p>
-        <button onclick="location.reload()" style="margin-top:20px;padding:10px 24px;background:#6366F1;color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:1rem">إعادة المحاولة</button>
+        <button onclick="location.reload()" style="margin-top:20px;padding:10px 24px;background:#b79e6e;color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:1rem">إعادة المحاولة</button>
       </div>`;
   }
 }
@@ -298,7 +298,7 @@ function renderHome() {
     const initial = profile.name ? profile.name.charAt(0) : '?';
     mockup.innerHTML = `
       <div class="mockup-header">
-        <div class="mockup-avatar" style="font-size:1.2rem;font-weight:900;color:#0a0e27">${initial}</div>
+        <div class="mockup-avatar" style="font-size:1.2rem;font-weight:900;color:#1b1a18">${initial}</div>
         <div class="mockup-info">
           <h4>${profile.name || 'طالب'}</h4>
           <span>● المستوى ${levelName}</span>
@@ -1245,7 +1245,7 @@ function renderProfile() {
 
     <div class="profile-section profile-links-section">
       <div class="profile-link-item" onclick="window.location.hash='#certificate'">
-        <div class="profile-link-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)">${ICONS.cap}</div>
+        <div class="profile-link-icon" style="background:linear-gradient(135deg,#c9a45c,#977f53)">${ICONS.cap}</div>
         <div class="profile-link-text">
           <span class="profile-link-title">شهادة الإنجاز</span>
           <span class="profile-link-desc">عرض وتحميل شهادتك</span>
@@ -1253,7 +1253,7 @@ function renderProfile() {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
       </div>
       <div class="profile-link-item" onclick="window.location.hash='#verify'">
-        <div class="profile-link-icon" style="background:linear-gradient(135deg,#6366F1,#4F46E5)">${ICONS.search}</div>
+        <div class="profile-link-icon" style="background:linear-gradient(135deg,#b79e6e,#977f53)">${ICONS.search}</div>
         <div class="profile-link-text">
           <span class="profile-link-title">التحقق من شهادة</span>
           <span class="profile-link-desc">تحقق من صحة شهادة برقمها</span>
@@ -1261,7 +1261,7 @@ function renderProfile() {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
       </div>
       <div class="profile-link-item" onclick="window.location.hash='#about'">
-        <div class="profile-link-icon" style="background:linear-gradient(135deg,#14B8A6,#0D9488)">${ICONS.info}</div>
+        <div class="profile-link-icon" style="background:linear-gradient(135deg,#b5b5b5,#8f8f8f)">${ICONS.info}</div>
         <div class="profile-link-text">
           <span class="profile-link-title">عن المبادرة</span>
           <span class="profile-link-desc">تعرّف على مشروع أبطال القراءة</span>
@@ -1272,7 +1272,7 @@ function renderProfile() {
 
     <div class="profile-section profile-links-section">
       <div class="profile-link-item" id="btn-logout">
-        <div class="profile-link-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)">
+        <div class="profile-link-icon" style="background:linear-gradient(135deg,#c9a45c,#977f53)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </div>
         <div class="profile-link-text">
@@ -1442,7 +1442,7 @@ async function renderTeacher() {
       <div class="card card-centered">
         <h2>${ICONS.lock} إعداد لوحة المعلم</h2>
         <p style="color:var(--muted)">ضع كلمة مرور جديدة للوحة المعلم</p>
-        <p style="color:#F59E0B;font-size:0.85rem">${ICONS.warning} هذه حماية محلية وليست أمانًا كاملًا</p>
+        <p style="color:#c9a45c;font-size:0.85rem">${ICONS.warning} هذه حماية محلية وليست أمانًا كاملًا</p>
         <div class="form-group">
           <label>كلمة المرور الجديدة</label>
           <input type="password" id="admin-new-pass" class="input-field" placeholder="أدخل كلمة المرور">
