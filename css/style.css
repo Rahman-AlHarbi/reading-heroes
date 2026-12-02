@@ -3564,3 +3564,12 @@ html:not([data-theme=dark]) .diff-badge.diff-easy,html:not([data-theme=dark]) .d
 html:not([data-theme=dark]) .diff-badge.diff-medium,html:not([data-theme=dark]) .diff-medium{background:rgba(151,127,83,.12);color:#7a6236}
 html:not([data-theme=dark]) .diff-badge.diff-hard,html:not([data-theme=dark]) .diff-hard{background:rgba(220,38,38,.09);color:#b91c1c}
 html:not([data-theme=dark]) .text-card.diff-easy,html:not([data-theme=dark]) .text-card.diff-medium,html:not([data-theme=dark]) .text-card.diff-hard{background:var(--rh-surface)}
+/* footer removed from app screens; credit lives in About */
+#main-footer{display:none!important}
+.about-footer-card{background:linear-gradient(150deg,#2a2927,#3a3631 60%,#5b4a2e)!important;color:#fff;padding:22px 20px 24px!important;gap:14px!important;border:1px solid rgba(201,173,120,.25)}
+.afc-credit{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);width:100%}
+.afc-sign{width:84px;height:84px;object-fit:contain;margin:-14px 0 -8px;opacity:.95}
+.afc-by{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.afc-by span{font-size:.75rem;color:#cdb88e}
+.afc-by b{font:700 1.1rem 'Thmanyah',sans-serif;color:#fff}
+.afc-meta{margin:0;font-size:.78rem;color:rgba(255,255,255,.65)}
