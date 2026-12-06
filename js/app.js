@@ -8,6 +8,7 @@ import { ICONS } from './icons.js';
 import { fetchLeaderboard, registerUser, loginUser,
          resetPassword, logoutUser, onAuthChange, pullUserData, pushUserData } from './firebase.js';
 import * as challenge from './challenge.js';
+import { renderWall } from './wall.js';
 
 let CONFIG = {};
 let SKILLS = [];
@@ -1786,105 +1787,25 @@ async function renderLeaderboard() {
   const c = document.getElementById('leaderboard-container');
   if (!c) return;
   const profile = storage.getProfile();
+  const progress = storage.getProgress();
 
-  // Show loading
-  c.innerHTML = `
-    <div class="lb-hero">
-      <div class="about-hero-bg" aria-hidden="true"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div><div class="hero-orb orb-3"></div></div>
-      <div class="lb-hero-content">
-        <h2>لوحة المتصدرين</h2>
-        <p>جارٍ تحميل البيانات...</p>
-      </div>
-    </div>
-    <div class="page-inner"><div class="lb-loading"><div class="lb-spinner"></div></div></div>`;
-
-  // Fetch from Firestore (fallback to localStorage)
-  let sorted = await fetchLeaderboard(10);
-
-  if (!sorted) {
-    // Firestore failed — fallback to local data
-    let local = storage.getStudents();
-    const progress = storage.getProgress();
-    if (profile) {
-      const idx = local.findIndex(s => s.name === profile.name && s.className === profile.className);
-      const fresh = { name: profile.name, className: profile.className, xp: progress.xp, level: progress.level, textsCompleted: progress.textsCompleted, totalCorrect: progress.totalCorrect, totalAnswered: progress.totalAnswered };
-      if (idx >= 0) local[idx] = { ...local[idx], ...fresh };
-      else local = [...local, fresh];
+  renderWall(c, {
+    uid: currentUID,
+    profile,
+    progress,
+    xpPerLevel: CONFIG.xp_per_level || 200,
+    // عند تعذّر الاتصال بـ Firestore: آخر بيانات محفوظة على الجهاز
+    localBoard(count) {
+      let local = storage.getStudents();
+      if (profile) {
+        const idx = local.findIndex(s => s.name === profile.name && s.className === profile.className);
+        const fresh = { name: profile.name, className: profile.className, xp: progress.xp, level: progress.level, textsCompleted: progress.textsCompleted, totalCorrect: progress.totalCorrect, totalAnswered: progress.totalAnswered };
+        if (idx >= 0) local[idx] = { ...local[idx], ...fresh };
+        else local = [...local, fresh];
+      }
+      return [...local].sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, count);
     }
-    sorted = [...local].sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 10);
-  }
-
-  if (sorted.length === 0) {
-    c.innerHTML = `
-      <div class="lb-hero">
-        <div class="about-hero-bg" aria-hidden="true"><div class="hero-orb orb-1"></div><div class="hero-orb orb-2"></div></div>
-        <div class="lb-hero-content"><h2>لوحة المتصدرين</h2><p>أفضل 10 أبطال قراءة</p></div>
-      </div>
-      <div class="page-inner"><div class="lb-empty">${ICONS.star}<p>لا توجد بيانات بعد.<br>العب وحل الأسئلة لتظهر هنا!</p></div></div>`;
-    return;
-  }
-
-  // Build podium for top 3 (order: 2nd, 1st, 3rd)
-  const podiumOrder = [1, 0, 2];
-  const rankLabels = ['الأول', 'الثاني', 'الثالث'];
-  let podiumHTML = '';
-  podiumOrder.forEach(pi => {
-    if (pi >= sorted.length) return;
-    const s = sorted[pi];
-    const isMe = profile && s.name === profile.name && s.className === profile.className;
-    podiumHTML += `
-      <div class="podium-card podium-${pi + 1} ${isMe ? 'podium-me' : ''}">
-        <div class="podium-avatar-wrap">
-          <div class="podium-avatar">${s.name.charAt(0)}</div>
-          <span class="podium-rank-badge">${pi + 1}</span>
-        </div>
-        <div class="podium-name">${s.name}${isMe ? ' <span class="lb-you-tag">أنت</span>' : ''}</div>
-        <div class="podium-class">${s.className}</div>
-        <div class="podium-xp">${ICONS.star} ${s.xp || 0} XP</div>
-        <div class="podium-rank-label">${rankLabels[pi]}</div>
-      </div>`;
   });
-
-  // Rows for 4th+
-  let rows = '';
-  sorted.slice(3).forEach((s, idx) => {
-    const rank = idx + 4;
-    const avg = s.totalAnswered > 0 ? Math.round((s.totalCorrect / s.totalAnswered) * 100) : 0;
-    const isMe = profile && s.name === profile.name && s.className === profile.className;
-    rows += `
-      <div class="lb-row ${isMe ? 'lb-me' : ''}">
-        <div class="lb-rank-col"><span class="lb-num">${rank}</span></div>
-        <div class="lb-avatar-col"><div class="lb-avatar">${s.name.charAt(0)}</div></div>
-        <div class="lb-info-col">
-          <div class="lb-name">${s.name} ${isMe ? '<span class="lb-you-tag">أنت</span>' : ''}</div>
-          <div class="lb-class">${s.className} · ${s.textsCompleted || 0} نص · ${avg}%</div>
-        </div>
-        <div class="lb-xp-col">
-          <span class="lb-xp-val">${s.xp || 0}</span>
-          <span class="lb-xp-lbl">XP</span>
-        </div>
-      </div>`;
-  });
-
-  c.innerHTML = `
-    <div class="lb-hero">
-      <div class="about-hero-bg" aria-hidden="true">
-        <div class="hero-orb orb-1"></div>
-        <div class="hero-orb orb-2"></div>
-        <div class="hero-orb orb-3"></div>
-      </div>
-      <div class="lb-hero-content">
-        <h2>لوحة المتصدرين</h2>
-        <p>أفضل ${sorted.length} من أبطال القراءة</p>
-      </div>
-      <div class="podium-section">${podiumHTML}</div>
-    </div>
-    <div class="page-inner">
-      ${rows ? `<div class="lb-list">${rows}</div>` : ''}
-      <div style="text-align:center;margin-top:20px">
-        <button class="btn btn-primary" onclick="window.location.hash='#dashboard'">${ICONS.bolt} العودة للرئيسية</button>
-      </div>
-    </div>`;
 }
 
 /* ============================== */
